@@ -1,0 +1,1202 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>Rutinas Saludables de Gimnasio</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <!-- Tailwind CSS desde CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              50: '#ecfeff',
+              100: '#cffafe',
+              500: '#06b6d4',
+              600: '#0891b2',
+              700: '#0e7490',
+            },
+          },
+        },
+      },
+    };
+  </script>
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen">
+  <!-- Contenedor principal -->
+  <div class="min-h-screen bg-gradient-to-b from-slate-950 via-slate-900 to-slate-950">
+    <header class="border-b border-slate-800 bg-slate-950/70 backdrop-blur">
+      <div class="max-w-6xl mx-auto px-4 py-4 flex items-center justify-between gap-4">
+        <div class="flex items-center gap-3">
+          <div class="h-10 w-10 rounded-2xl bg-brand-600 flex items-center justify-center shadow-lg shadow-brand-500/30">
+            <!-- Pequeño icono de pesa -->
+            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none">
+              <rect x="2" y="7" width="3" height="10" rx="1" class="fill-brand-50/80"></rect>
+              <rect x="19" y="7" width="3" height="10" rx="1" class="fill-brand-50/80"></rect>
+              <rect x="7" y="10" width="10" height="4" rx="1" class="fill-brand-100"></rect>
+            </svg>
+          </div>
+          <div>
+            <h1 class="text-xl md:text-2xl font-semibold tracking-tight">
+              Rutinas Saludables de Gimnasio
+            </h1>
+            <p class="text-xs md:text-sm text-slate-400">
+              Planifica, aprende técnica y registra tus entrenamientos.
+            </p>
+          </div>
+        </div>
+        <span class="hidden sm:inline-flex items-center gap-2 text-xs px-3 py-1 rounded-full bg-slate-900 border border-slate-700/70 text-slate-300">
+          <span class="inline-block h-2 w-2 rounded-full bg-emerald-400 animate-pulse"></span>
+          Datos guardados en este dispositivo
+        </span>
+      </div>
+    </header>
+
+    <main class="max-w-6xl mx-auto px-4 py-6 md:py-8 space-y-6 md:space-y-8">
+      <!-- Panel superior: Datos físicos + nivel -->
+      <section class="grid gap-4 md:grid-cols-3">
+        <!-- Datos físicos -->
+        <div class="md:col-span-2 p-4 md:p-5 rounded-2xl bg-slate-900/70 border border-slate-800 shadow-lg shadow-slate-950/60">
+          <div class="flex items-start justify-between gap-2 mb-3">
+            <div>
+              <h2 class="text-lg font-semibold flex items-center gap-2">
+                Tu perfil físico
+                <span class="inline-flex items-center px-2 py-0.5 text-[10px] rounded-full bg-brand-500/10 text-brand-100 border border-brand-500/30">
+                  Recomendaciones inteligentes
+                </span>
+              </h2>
+              <p class="text-xs text-slate-400 mt-0.5">
+                Introduce tu peso y altura para adaptar la rutina a tu cuerpo.
+              </p>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 md:grid-cols-4 gap-3 mb-3">
+            <div class="col-span-1">
+              <label class="block text-xs text-slate-400 mb-1" for="weightInput">Peso (kg)</label>
+              <input id="weightInput" type="number" step="0.1" min="0"
+                     class="w-full rounded-xl bg-slate-950/60 border border-slate-700 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-brand-500"
+                     placeholder="Ej. 70" />
+            </div>
+            <div class="col-span-1">
+              <label class="block text-xs text-slate-400 mb-1" for="heightInput">Altura (cm)</label>
+              <input id="heightInput" type="number" min="0"
+                     class="w-full rounded-xl bg-slate-950/60 border border-slate-700 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-brand-500"
+                     placeholder="Ej. 175" />
+            </div>
+            <div class="col-span-1 flex flex-col justify-between">
+              <button id="saveProfileBtn"
+                      class="mt-5 md:mt-0 w-full inline-flex items-center justify-center gap-2 rounded-xl bg-brand-600 hover:bg-brand-500 active:bg-brand-700 transition-colors px-3 py-2 text-sm font-medium shadow shadow-brand-500/40">
+                <span>Guardar perfil</span>
+              </button>
+            </div>
+            <div class="col-span-2 md:col-span-1 rounded-xl border border-slate-800 bg-slate-950/60 px-3 py-2 flex flex-col justify-center">
+              <div class="flex items-center justify-between text-xs text-slate-400">
+                <span>IMC estimado</span>
+                <span id="bmiValue" class="font-semibold text-slate-200">–</span>
+              </div>
+              <p id="bmiCategory" class="text-xs mt-1 text-brand-100"></p>
+            </div>
+          </div>
+
+          <div class="mt-2 grid gap-3 md:grid-cols-2">
+            <div class="rounded-xl bg-slate-950/70 border border-slate-800 px-3 py-2">
+              <p class="text-[11px] uppercase tracking-wide text-slate-400 mb-1">
+                Recomendación general
+              </p>
+              <p id="bmiAdvice" class="text-xs text-slate-200">
+                Introduce tus datos para obtener una recomendación.
+              </p>
+            </div>
+            <div class="rounded-xl bg-slate-950/40 border border-slate-800 px-3 py-2">
+              <p class="text-[11px] uppercase tracking-wide text-slate-400 mb-1">
+                Ejercicios marcados como
+                <span class="inline-flex items-center px-1.5 py-0.5 rounded-full bg-emerald-500/10 text-[10px] text-emerald-200 border border-emerald-500/30 ml-1">
+                  Recomendado para ti
+                </span>
+              </p>
+              <p class="text-[11px] text-slate-300">
+                Cuando tus datos estén guardados, algunos ejercicios se marcarán
+                como especialmente adecuados según tu IMC.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Selector de nivel -->
+        <div class="p-4 md:p-5 rounded-2xl bg-slate-900/70 border border-slate-800 shadow-lg shadow-slate-950/60">
+          <h2 class="text-lg font-semibold mb-2">Nivel de la rutina</h2>
+          <p class="text-xs text-slate-400 mb-3">
+            Elige la intensidad general de tu programa semanal.
+          </p>
+          <select id="levelSelect"
+                  class="w-full rounded-xl bg-slate-950/70 border border-slate-700 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-brand-500 mb-3">
+            <option value="beginner">Principiante – Empezando</option>
+            <option value="intermediate">Intermedio – Constancia</option>
+            <option value="advanced">Experto – Alto rendimiento</option>
+          </select>
+          <ul class="space-y-1.5 text-xs text-slate-300">
+            <li class="flex items-center gap-2">
+              <span class="h-1.5 w-1.5 rounded-full bg-emerald-400"></span>
+              3–4 ejercicios por sesión.
+            </li>
+            <li class="flex items-center gap-2">
+              <span class="h-1.5 w-1.5 rounded-full bg-brand-500"></span>
+              Músculos alternados para evitar sobrecargas.
+            </li>
+            <li class="flex items-center gap-2">
+              <span class="h-1.5 w-1.5 rounded-full bg-amber-400"></span>
+              Incluye fuerza, core y algo de cardio.
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- Cuerpo principal: semana + registro -->
+      <section class="grid gap-4 lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
+        <!-- Semana -->
+        <div class="space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <h2 class="text-lg md:text-xl font-semibold flex items-center gap-2">
+              Plan semanal
+              <span id="currentLevelLabel"
+                    class="text-xs px-2 py-0.5 rounded-full bg-slate-900 border border-slate-700 text-slate-300">
+              </span>
+            </h2>
+            <span class="hidden md:inline text-[11px] text-slate-400">
+              Toca <span class="font-medium">“Ver técnica”</span> para aprender cada ejercicio.
+            </span>
+          </div>
+
+          <div id="weekGrid" class="grid gap-3 md:gap-4 sm:grid-cols-2 xl:grid-cols-3">
+            <!-- Se rellena por JavaScript -->
+          </div>
+        </div>
+
+        <!-- Registro de ejercicios -->
+        <aside class="space-y-3">
+          <div class="rounded-2xl bg-slate-900/80 border border-slate-800 p-4 md:p-5 h-full flex flex-col">
+            <div class="flex items-start justify-between gap-2 mb-2">
+              <h2 class="text-lg font-semibold">Registro rápido</h2>
+              <button id="clearLogBtn"
+                      class="text-[11px] text-slate-400 hover:text-rose-300 underline-offset-2 hover:underline">
+                Limpiar historial
+              </button>
+            </div>
+            <p class="text-xs text-slate-400 mb-2">
+              Marca ejercicios como “Hecho” para llevar un seguimiento de tu progreso.
+            </p>
+            <div id="logList"
+                 class="mt-1 space-y-2 text-xs overflow-y-auto max-h-[380px] pr-1 custom-scroll">
+              <!-- Items del registro -->
+            </div>
+            <p id="emptyLogMessage" class="text-xs text-slate-500 mt-2">
+              Aún no has registrado ningún ejercicio hoy.
+            </p>
+          </div>
+        </aside>
+      </section>
+    </main>
+  </div>
+
+  <!-- Modal de técnica de ejercicio -->
+  <div id="exerciseModal"
+       class="fixed inset-0 z-40 hidden items-center justify-center bg-black/70 backdrop-blur-sm">
+    <div class="max-w-lg w-full mx-4 rounded-2xl bg-slate-950 border border-slate-800 shadow-xl shadow-slate-950/80 overflow-hidden">
+      <div class="flex items-center justify-between px-5 pt-4 pb-3 border-b border-slate-800">
+        <h3 id="modalExerciseName" class="text-lg font-semibold"></h3>
+        <button id="closeModalBtn"
+                class="p-1 rounded-full hover:bg-slate-800 text-slate-400 hover:text-slate-100">
+          ✕
+        </button>
+      </div>
+      <div class="p-5 space-y-4 text-sm">
+        <!-- Imagen de referencia (emoji / icono) -->
+        <div class="aspect-video w-full rounded-xl bg-gradient-to-br from-brand-600/20 via-slate-900 to-slate-900 border border-brand-600/40 flex items-center justify-center">
+          <div class="flex flex-col items-center">
+            <div class="text-5xl mb-2" id="modalExerciseEmoji">🏋️‍♀️</div>
+            <p class="text-[11px] text-brand-50/80 uppercase tracking-widest">
+              Imagen de referencia
+            </p>
+          </div>
+        </div>
+
+        <!-- Descripción -->
+        <div>
+          <p class="text-[11px] uppercase tracking-wide text-slate-400 mb-1">
+            ¿Cómo se hace?
+          </p>
+          <p id="modalExerciseDescription" class="text-sm text-slate-200"></p>
+        </div>
+
+        <!-- Pasos -->
+        <div>
+          <p class="text-[11px] uppercase tracking-wide text-slate-400 mb-1">
+            Pasos básicos
+          </p>
+          <ul id="modalExerciseSteps" class="list-disc list-inside space-y-1 text-sm text-slate-200"></ul>
+        </div>
+
+        <!-- Músculos -->
+        <div class="grid gap-2 md:grid-cols-2">
+          <div class="rounded-xl bg-slate-900/80 border border-slate-800 px-3 py-2">
+            <p class="text-[11px] uppercase tracking-wide text-slate-400 mb-1">
+              Músculos principales
+            </p>
+            <p id="modalExercisePrimary" class="text-xs text-slate-200"></p>
+          </div>
+          <div class="rounded-xl bg-slate-900/60 border border-slate-800 px-3 py-2">
+            <p class="text-[11px] uppercase tracking-wide text-slate-400 mb-1">
+              Músculos secundarios
+            </p>
+            <p id="modalExerciseSecondary" class="text-xs text-slate-200"></p>
+          </div>
+        </div>
+
+        <!-- Consejos -->
+        <div>
+          <p class="text-[11px] uppercase tracking-wide text-slate-400 mb-1">
+            Consejos de seguridad
+          </p>
+          <ul id="modalExerciseTips" class="list-disc list-inside space-y-1 text-xs text-slate-200"></ul>
+        </div>
+      </div>
+      <div class="px-5 pb-4 pt-3 border-t border-slate-800 flex items-center justify-between text-xs text-slate-400">
+        <span>Recuerda calentar antes de entrenar.</span>
+        <button id="modalDoneBtn"
+                class="inline-flex items-center gap-1 rounded-full bg-emerald-600 hover:bg-emerald-500 px-3 py-1.5 text-[11px] font-medium text-emerald-50">
+          Entendido
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <style>
+    /* Scrollbar discreto */
+    .custom-scroll::-webkit-scrollbar {
+      width: 6px;
+    }
+    .custom-scroll::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    .custom-scroll::-webkit-scrollbar-thumb {
+      background-color: rgba(148, 163, 184, 0.4);
+      border-radius: 999px;
+    }
+  </style>
+
+  <script>
+    // ------------------------------
+    // Datos base de ejercicios
+    // ------------------------------
+    const EXERCISES = {
+      flexiones_inclinadas: {
+        id: 'flexiones_inclinadas',
+        name: 'Flexiones inclinadas',
+        emoji: '🤸‍♂️',
+        type: 'fuerza',
+        impact: 'medio',
+        levels: ['beginner', 'intermediate'],
+        musclesPrimary: 'Pectoral, tríceps',
+        musclesSecondary: 'Deltoides anterior, core',
+        description:
+          'Variante de flexiones apoyando las manos en un banco o superficie elevada para reducir la carga y aprender la técnica.',
+        steps: [
+          'Coloca las manos en un banco firme, algo más anchas que los hombros.',
+          'Lleva los pies hacia atrás hasta formar una línea recta de cabeza a talones.',
+          'Baja el pecho hacia el banco controlando el movimiento, codos cerca del cuerpo.',
+          'Empuja el banco alejándolo de ti hasta extender los brazos sin bloquear los codos.'
+        ],
+        tips: [
+          'Mantén el abdomen contraído para que la espalda no se arquee.',
+          'Inhala al bajar y exhala al subir.',
+          'Si es muy fácil, baja un poco la altura del apoyo.'
+        ]
+      },
+      press_mancuernas_plano: {
+        id: 'press_mancuernas_plano',
+        name: 'Press de mancuernas en banco plano',
+        emoji: '🏋️‍♂️',
+        type: 'fuerza',
+        impact: 'medio',
+        levels: ['beginner', 'intermediate', 'advanced'],
+        musclesPrimary: 'Pectoral mayor',
+        musclesSecondary: 'Tríceps, deltoides anterior',
+        description:
+          'Ejercicio básico de pecho empujando mancuernas desde un banco plano.',
+        steps: [
+          'Túmbate en un banco con una mancuerna en cada mano, apoyadas a la altura del pecho.',
+          'Coloca los pies firmes en el suelo y el hombro bien pegado al banco.',
+          'Empuja las mancuernas hacia arriba hasta extender los brazos sin bloquear los codos.',
+          'Baja de forma controlada hasta que las mancuernas queden cerca del pecho.'
+        ],
+        tips: [
+          'No arquees en exceso la zona lumbar.',
+          'No rebotes las mancuernas sobre el pecho.',
+          'Ajusta el peso para poder mantener una técnica sólida.'
+        ]
+      },
+      aperturas_mancuernas: {
+        id: 'aperturas_mancuernas',
+        name: 'Aperturas con mancuernas',
+        emoji: '👐',
+        type: 'fuerza',
+        impact: 'medio',
+        levels: ['intermediate', 'advanced'],
+        musclesPrimary: 'Pectoral mayor',
+        musclesSecondary: 'Deltoides anterior, bíceps',
+        description:
+          'Movimiento de apertura de brazos que estira y trabaja el pectoral de forma aislada.',
+        steps: [
+          'Túmbate en un banco plano con una mancuerna en cada mano, brazos extendidos sobre el pecho.',
+          'Con una ligera flexión de codos, abre los brazos hacia los lados formando un arco amplio.',
+          'Desciende hasta notar un estiramiento controlado en el pecho.',
+          'Vuelve a cerrar los brazos llevando las mancuernas sobre el pecho.'
+        ],
+        tips: [
+          'No uses un peso excesivo para evitar molestias en los hombros.',
+          'Mantén los codos ligeramente flexionados durante todo el movimiento.'
+        ]
+      },
+      sentadilla_libre: {
+        id: 'sentadilla_libre',
+        name: 'Sentadilla libre',
+        emoji: '🦵',
+        type: 'fuerza',
+        impact: 'medio',
+        levels: ['beginner', 'intermediate', 'advanced'],
+        musclesPrimary: 'Cuádriceps, glúteos',
+        musclesSecondary: 'Isquiosurales, core',
+        description:
+          'Ejercicio básico de tren inferior usando solo tu peso corporal.',
+        steps: [
+          'Coloca los pies a la anchura de los hombros, puntas ligeramente hacia afuera.',
+          'Inicia el movimiento llevando la cadera hacia atrás como si fueras a sentarte.',
+          'Baja hasta que las rodillas formen al menos un ángulo de 90 grados.',
+          'Empuja el suelo con los pies para volver a la posición inicial.'
+        ],
+        tips: [
+          'Mantén el pecho abierto y la mirada al frente.',
+          'Las rodillas deben seguir la dirección de las puntas de los pies.',
+          'Si pierdes equilibrio, trabaja cerca de una barra o apoyo.'
+        ]
+      },
+      zancadas_alternas: {
+        id: 'zancadas_alternas',
+        name: 'Zancadas alternas',
+        emoji: '🚶‍♀️',
+        type: 'fuerza',
+        impact: 'medio',
+        levels: ['beginner', 'intermediate', 'advanced'],
+        musclesPrimary: 'Glúteos, cuádriceps',
+        musclesSecondary: 'Isquiosurales, core',
+        description:
+          'Paso largo hacia delante flexionando ambas rodillas para trabajar piernas y glúteos.',
+        steps: [
+          'De pie, da un paso amplio hacia delante con una pierna.',
+          'Flexiona ambas rodillas hasta que la trasera casi toque el suelo.',
+          'Empuja con el pie delantero para volver a la posición inicial.',
+          'Alterna las piernas en cada repetición.'
+        ],
+        tips: [
+          'Mantén el torso erguido y evita que la rodilla delantera pase en exceso la punta del pie.',
+          'Empieza sin peso adicional si eres principiante.'
+        ]
+      },
+      peso_muerto_mancuerna: {
+        id: 'peso_muerto_mancuerna',
+        name: 'Peso muerto rumano con mancuernas',
+        emoji: '🏋️',
+        type: 'fuerza',
+        impact: 'medio',
+        levels: ['intermediate', 'advanced'],
+        musclesPrimary: 'Isquiosurales',
+        musclesSecondary: 'Glúteos, zona lumbar, core',
+        description:
+          'Bisagra de cadera para trabajar la parte posterior de las piernas con peso moderado.',
+        steps: [
+          'De pie, con una mancuerna en cada mano frente a los muslos.',
+          'Flexiona ligeramente las rodillas y lleva la cadera hacia atrás.',
+          'Desciende las mancuernas pegadas al cuerpo hasta sentir estiramiento en isquios.',
+          'Vuelve a la posición inicial extendiendo la cadera.'
+        ],
+        tips: [
+          'La espalda debe mantenerse neutra, sin redondearse.',
+          'No lleves el peso muy lejos del cuerpo.'
+        ]
+      },
+      remo_mancuerna: {
+        id: 'remo_mancuerna',
+        name: 'Remo con mancuerna a una mano',
+        emoji: '💪',
+        type: 'fuerza',
+        impact: 'bajo',
+        levels: ['beginner', 'intermediate', 'advanced'],
+        musclesPrimary: 'Dorsal ancho',
+        musclesSecondary: 'Bíceps, trapecio',
+        description:
+          'Remo unilateral apoyando una mano y rodilla en un banco para aislar la espalda.',
+        steps: [
+          'Coloca una rodilla y una mano sobre un banco, la otra pierna estable en el suelo.',
+          'Sostén una mancuerna con el brazo libre, totalmente extendido.',
+          'Tira de la mancuerna hacia tu cadera, pegando el codo al cuerpo.',
+          'Desciende de forma controlada hasta la extensión completa.'
+        ],
+        tips: [
+          'Evita girar el tronco; mantén el core activo.',
+          'No balancees la mancuerna, concéntrate en la contracción de la espalda.'
+        ]
+      },
+      jalon_al_pecho_banda: {
+        id: 'jalon_al_pecho_banda',
+        name: 'Jalón al pecho con banda',
+        emoji: '🏹',
+        type: 'fuerza',
+        impact: 'bajo',
+        levels: ['beginner', 'intermediate'],
+        musclesPrimary: 'Dorsales',
+        musclesSecondary: 'Bíceps, romboides',
+        description:
+          'Simula un jalón en polea usando una banda elástica anclada en un punto alto.',
+        steps: [
+          'Sujeta una banda elástica anclada por encima de tu cabeza.',
+          'Siéntate o arrodíllate de forma que la banda quede tensa con los brazos extendidos.',
+          'Tira de la banda hacia la parte alta del pecho, llevando los codos hacia abajo y atrás.',
+          'Regresa lentamente a la posición inicial.'
+        ],
+        tips: [
+          'No encogas los hombros hacia las orejas.',
+          'Mantén el pecho abierto y el core firme.'
+        ]
+      },
+      curl_biceps_mancuerna: {
+        id: 'curl_biceps_mancuerna',
+        name: 'Curl de bíceps con mancuernas',
+        emoji: '💪',
+        type: 'fuerza',
+        impact: 'bajo',
+        levels: ['beginner', 'intermediate', 'advanced'],
+        musclesPrimary: 'Bíceps braquial',
+        musclesSecondary: 'Brachial, antebrazos',
+        description:
+          'Flexión de codo clásica para trabajar los bíceps con mancuernas.',
+        steps: [
+          'De pie, con una mancuerna en cada mano y los brazos extendidos a los lados.',
+          'Mantén los codos pegados al cuerpo.',
+          'Flexiona los codos llevando las mancuernas hacia los hombros.',
+          'Baja de forma controlada hasta la posición inicial.'
+        ],
+        tips: [
+          'Evita balancear el tronco.',
+          'El movimiento debe ser controlado tanto al subir como al bajar.'
+        ]
+      },
+      extension_triceps_mancuerna: {
+        id: 'extension_triceps_mancuerna',
+        name: 'Extensión de tríceps por encima de la cabeza',
+        emoji: '🎯',
+        type: 'fuerza',
+        impact: 'bajo',
+        levels: ['beginner', 'intermediate'],
+        musclesPrimary: 'Tríceps',
+        musclesSecondary: 'Deltoides, antebrazos',
+        description:
+          'Ejercicio para tríceps sujetando una mancuerna por encima de la cabeza.',
+        steps: [
+          'Sujeta una mancuerna con ambas manos por encima de la cabeza, brazos extendidos.',
+          'Flexiona los codos llevando la mancuerna detrás de la cabeza.',
+          'Extiende los codos hasta volver a la posición inicial.'
+        ],
+        tips: [
+          'Mantén los codos lo más cerca posible de la cabeza.',
+          'Evita arquear excesivamente la zona lumbar.'
+        ]
+      },
+      press_militar_mancuerna: {
+        id: 'press_militar_mancuerna',
+        name: 'Press militar con mancuernas',
+        emoji: '🧍‍♂️',
+        type: 'fuerza',
+        impact: 'medio',
+        levels: ['intermediate', 'advanced'],
+        musclesPrimary: 'Hombros (deltoides)',
+        musclesSecondary: 'Tríceps, trapecio',
+        description:
+          'Empuje vertical con mancuernas para trabajar principalmente los hombros.',
+        steps: [
+          'Sujeta una mancuerna a cada lado de la cabeza con los codos flexionados.',
+          'Desde ahí, empuja hacia arriba hasta extender casi por completo los brazos.',
+          'Baja de forma controlada hasta la posición inicial.'
+        ],
+        tips: [
+          'Mantén el core muy activo para proteger la zona lumbar.',
+          'Si tienes molestias, prueba a realizarlo sentado.'
+        ]
+      },
+      elevacion_lateral: {
+        id: 'elevacion_lateral',
+        name: 'Elevaciones laterales',
+        emoji: '🪽',
+        type: 'fuerza',
+        impact: 'bajo',
+        levels: ['beginner', 'intermediate', 'advanced'],
+        musclesPrimary: 'Deltoides lateral',
+        musclesSecondary: 'Trapecio superior',
+        description:
+          'Movimiento de elevación de brazos hacia los lados para trabajar el hombro lateral.',
+        steps: [
+          'De pie, con una mancuerna en cada mano a los lados del cuerpo.',
+          'Con una ligera flexión de codos, eleva los brazos hacia los lados.',
+          'Detente aproximadamente a la altura de los hombros.',
+          'Desciende de forma controlada.'
+        ],
+        tips: [
+          'No subas las mancuernas por encima de los hombros si notas molestias.',
+          'Usa un peso moderado para sentir el trabajo sin perder técnica.'
+        ]
+      },
+      plancha: {
+        id: 'plancha',
+        name: 'Plancha isométrica',
+        emoji: '🧱',
+        type: 'core',
+        impact: 'bajo',
+        levels: ['beginner', 'intermediate', 'advanced'],
+        musclesPrimary: 'Recto abdominal, transverso',
+        musclesSecondary: 'Lumbar, glúteos, hombros',
+        description:
+          'Posición estática apoyado en codos y puntas de los pies para trabajar el core.',
+        steps: [
+          'Coloca los antebrazos en el suelo, codos debajo de los hombros.',
+          'Estira las piernas apoyando solo las puntas de los pies.',
+          'Mantén el cuerpo en línea recta de cabeza a talones.',
+          'Respira de forma constante mientras mantienes la posición.'
+        ],
+        tips: [
+          'Evita que la cadera se hunda o suba demasiado.',
+          'Empieza con bloques cortos (15–20 segundos) si eres principiante.'
+        ]
+      },
+      crunch_abdominal: {
+        id: 'crunch_abdominal',
+        name: 'Crunch abdominal',
+        emoji: '📦',
+        type: 'core',
+        impact: 'bajo',
+        levels: ['beginner', 'intermediate'],
+        musclesPrimary: 'Recto abdominal',
+        musclesSecondary: 'Oblicuos',
+        description:
+          'Flexión parcial del tronco tumbado para enfatizar el abdomen.',
+        steps: [
+          'Túmbate boca arriba con las rodillas flexionadas y pies apoyados.',
+          'Coloca las manos ligeramente detrás de la cabeza o cruzadas sobre el pecho.',
+          'Eleva el tronco unos centímetros llevando las costillas hacia la pelvis.',
+          'Baja controlando el movimiento sin apoyar totalmente la cabeza de golpe.'
+        ],
+        tips: [
+          'No tires del cuello con las manos.',
+          'Exhala al subir e inhala al bajar.'
+        ]
+      },
+      bird_dog: {
+        id: 'bird_dog',
+        name: 'Bird-dog',
+        emoji: '🐕',
+        type: 'core',
+        impact: 'bajo',
+        levels: ['beginner', 'intermediate'],
+        musclesPrimary: 'Core profundo, lumbar',
+        musclesSecondary: 'Glúteos, deltoides',
+        description:
+          'Ejercicio de estabilidad levantando brazo y pierna opuestos desde cuadrupedia.',
+        steps: [
+          'Colócate a cuatro apoyos, manos bajo hombros y rodillas bajo caderas.',
+          'Eleva y estira simultáneamente brazo y pierna contrarios.',
+          'Mantén un segundo y vuelve de forma controlada.',
+          'Alterna lados en cada repetición.'
+        ],
+        tips: [
+          'Mantén la cadera estable, evita rotaciones.',
+          'No busques altura, prioriza el control del movimiento.'
+        ]
+      },
+      caminata_cinta_suave: {
+        id: 'caminata_cinta_suave',
+        name: 'Caminata suave en cinta',
+        emoji: '🚶‍♂️',
+        type: 'cardio',
+        impact: 'bajo',
+        levels: ['beginner', 'intermediate'],
+        musclesPrimary: 'Piernas en general',
+        musclesSecondary: 'Sistema cardiovascular',
+        description:
+          'Caminata continua a ritmo cómodo en cinta o al aire libre.',
+        steps: [
+          'Empieza a una velocidad que te permita conversar sin ahogarte.',
+          'Mantén postura erguida y brazos relajados.',
+          'Aumenta ligeramente la inclinación si quieres más intensidad.'
+        ],
+        tips: [
+          'Ideal como calentamiento o cardio suave.',
+          'Usa calzado cómodo y adecuado.'
+        ]
+      },
+      bicicleta_estatica: {
+        id: 'bicicleta_estatica',
+        name: 'Bicicleta estática',
+        emoji: '🚴‍♂️',
+        type: 'cardio',
+        impact: 'bajo',
+        levels: ['beginner', 'intermediate', 'advanced'],
+        musclesPrimary: 'Cuádriceps, glúteos',
+        musclesSecondary: 'Gemelos, cardiovascular',
+        description:
+          'Pedaleo en bicicleta estática regulando la resistencia según tu nivel.',
+        steps: [
+          'Ajusta la altura del sillín para que la rodilla quede ligeramente flexionada.',
+          'Comienza con resistencia baja y pedalea de forma fluida.',
+          'Aumenta la resistencia progresivamente según te sientas cómodo.'
+        ],
+        tips: [
+          'Mantén la espalda recta y los hombros relajados.',
+          'Ideal para personas con articulaciones sensibles.'
+        ]
+      },
+      eliptica_suave: {
+        id: 'eliptica_suave',
+        name: 'Elíptica suave',
+        emoji: '🌀',
+        type: 'cardio',
+        impact: 'bajo',
+        levels: ['beginner', 'intermediate'],
+        musclesPrimary: 'Piernas completas',
+        musclesSecondary: 'Brazos, core, cardiovascular',
+        description:
+          'Movimiento elíptico de piernas y brazos con bajo impacto articular.',
+        steps: [
+          'Coloca los pies en los pedales y sujeta las barras móviles.',
+          'Comienza con un movimiento fluido de piernas y brazos.',
+          'Ajusta resistencia y ritmo según tu nivel.'
+        ],
+        tips: [
+          'Muy recomendable si quieres proteger rodillas y articulaciones.',
+          'Evita agarrarte con excesiva fuerza a las barras.'
+        ]
+      },
+      estiramientos_globales: {
+        id: 'estiramientos_globales',
+        name: 'Estiramientos globales',
+        emoji: '🧘‍♂️',
+        type: 'movilidad',
+        impact: 'bajo',
+        levels: ['beginner', 'intermediate', 'advanced'],
+        musclesPrimary: 'Cadena posterior, cadera',
+        musclesSecondary: 'Espalda, hombros',
+        description:
+          'Secuencia de estiramientos suaves para todo el cuerpo.',
+        steps: [
+          'Realiza estiramientos suaves de cuello, hombros y brazos.',
+          'Incluye estiramientos de cadera, cuádriceps e isquiosurales.',
+          'Mantén cada posición 20–30 segundos sin rebotes.'
+        ],
+        tips: [
+          'Respira profundo y no fuerces el rango.',
+          'Ideal para días de descanso activo.'
+        ]
+      }
+    };
+
+    // ------------------------------------
+    // Definición de rutinas por nivel/día
+    // ------------------------------------
+    const DAYS = [
+      { key: 'monday', label: 'Lunes', focus: 'Pecho / Tríceps' },
+      { key: 'tuesday', label: 'Martes', focus: 'Espalda / Bíceps' },
+      { key: 'wednesday', label: 'Miércoles', focus: 'Piernas' },
+      { key: 'thursday', label: 'Jueves', focus: 'Hombros / Core' },
+      { key: 'friday', label: 'Viernes', focus: 'Full body + cardio' },
+      { key: 'saturday', label: 'Sábado', focus: 'Movilidad y core' },
+      { key: 'sunday', label: 'Domingo', focus: 'Descanso activo' }
+    ];
+
+    const ROUTINES = {
+      beginner: {
+        monday: ['flexiones_inclinadas', 'press_mancuernas_plano', 'extension_triceps_mancuerna', 'plancha'],
+        tuesday: ['remo_mancuerna', 'jalon_al_pecho_banda', 'curl_biceps_mancuerna', 'bird_dog'],
+        wednesday: ['sentadilla_libre', 'zancadas_alternas', 'bicicleta_estatica'],
+        thursday: ['elevacion_lateral', 'plancha', 'crunch_abdominal'],
+        friday: ['sentadilla_libre', 'flexiones_inclinadas', 'bicicleta_estatica'],
+        saturday: ['estiramientos_globales', 'bird_dog', 'plancha'],
+        sunday: ['caminata_cinta_suave', 'estiramientos_globales']
+      },
+      intermediate: {
+        monday: ['press_mancuernas_plano', 'aperturas_mancuernas', 'extension_triceps_mancuerna', 'plancha'],
+        tuesday: ['remo_mancuerna', 'jalon_al_pecho_banda', 'curl_biceps_mancuerna', 'bird_dog'],
+        wednesday: ['sentadilla_libre', 'zancadas_alternas', 'peso_muerto_mancuerna', 'bicicleta_estatica'],
+        thursday: ['press_militar_mancuerna', 'elevacion_lateral', 'plancha', 'crunch_abdominal'],
+        friday: ['sentadilla_libre', 'press_mancuernas_plano', 'remo_mancuerna', 'eliptica_suave'],
+        saturday: ['estiramientos_globales', 'bird_dog', 'caminata_cinta_suave'],
+        sunday: ['caminata_cinta_suave', 'estiramientos_globales']
+      },
+      advanced: {
+        monday: ['press_mancuernas_plano', 'aperturas_mancuernas', 'flexiones_inclinadas', 'extension_triceps_mancuerna', 'plancha'],
+        tuesday: ['remo_mancuerna', 'jalon_al_pecho_banda', 'curl_biceps_mancuerna', 'bird_dog'],
+        wednesday: ['sentadilla_libre', 'zancadas_alternas', 'peso_muerto_mancuerna', 'bicicleta_estatica'],
+        thursday: ['press_militar_mancuerna', 'elevacion_lateral', 'plancha', 'crunch_abdominal'],
+        friday: ['sentadilla_libre', 'press_mancuernas_plano', 'remo_mancuerna', 'bicicleta_estatica'],
+        saturday: ['estiramientos_globales', 'eliptica_suave', 'plancha'],
+        sunday: ['caminata_cinta_suave', 'estiramientos_globales']
+      }
+    };
+
+    // ------------------------------------
+    // Estado y persistencia
+    // ------------------------------------
+    const STORAGE_KEY = 'rutinas_gym_app_state_v1';
+
+    const state = {
+      level: 'beginner',
+      weight: null,
+      height: null,
+      bmi: null,
+      bmiCategory: '',
+      log: [] // {id, exerciseId, exerciseName, dayKey, timestamp, sets, reps, weight}
+    };
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return;
+        const saved = JSON.parse(raw);
+        Object.assign(state, saved);
+      } catch (e) {
+        console.warn('No se pudo cargar el estado', e);
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {
+        console.warn('No se pudo guardar el estado', e);
+      }
+    }
+
+    // ------------------------------------
+    // Utilidades
+    // ------------------------------------
+    function formatTime(ts) {
+      const d = new Date(ts);
+      const hh = String(d.getHours()).padStart(2, '0');
+      const mm = String(d.getMinutes()).padStart(2, '0');
+      return `${hh}:${mm}`;
+    }
+
+    function getBmiCategory(bmi) {
+      if (!bmi || !isFinite(bmi)) return { label: 'Sin datos suficientes', advice: 'Introduce tu peso y altura para personalizar tus rutinas.' };
+      if (bmi < 18.5) {
+        return {
+          label: 'Bajo peso',
+          advice: 'Prioriza fuerza con cargas moderadas, progresión suave y suficiente descanso. Evita exceso de cardio intenso.'
+        };
+      }
+      if (bmi < 25) {
+        return {
+          label: 'Peso saludable',
+          advice: 'Equilibra fuerza, core y algo de cardio moderado. Puedes progresar aumentando poco a poco la intensidad.'
+        };
+      }
+      if (bmi < 30) {
+        return {
+          label: 'Sobrepeso',
+          advice: 'Enfócate en fuerza básica, core y cardio de bajo impacto (bicicleta, elíptica, caminatas intensas).'
+        };
+      }
+      return {
+        label: 'Obesidad',
+        advice: 'Potencia actividades de muy bajo impacto y ejercicios controlados. Escucha a tu cuerpo y consulta con un profesional sanitario.'
+      };
+    }
+
+    // Decide si un ejercicio es especialmente recomendado según IMC
+    function isExerciseRecommended(exercise, bmi) {
+      if (!bmi || !isFinite(bmi)) return false;
+      const type = exercise.type;
+      const impact = exercise.impact;
+      if (bmi < 18.5) {
+        // fuerza y core con impacto bajo/medio
+        return (type === 'fuerza' || type === 'core') && impact !== 'alto';
+      }
+      if (bmi < 25) {
+        // todo sirve
+        return true;
+      }
+      if (bmi < 30) {
+        // cardio bajo impacto, fuerza básica y core
+        return (impact === 'bajo') && (type === 'cardio' || type === 'core' || type === 'fuerza');
+      }
+      // IMC alto: muy bajo impacto
+      return impact === 'bajo' && (type === 'cardio' || type === 'movilidad' || type === 'core');
+    }
+
+    function getLevelLabel(level) {
+      switch (level) {
+        case 'beginner':
+          return 'Principiante';
+        case 'intermediate':
+          return 'Intermedio';
+        case 'advanced':
+          return 'Experto';
+        default:
+          return level;
+      }
+    }
+
+    // ------------------------------------
+    // Render de la semana
+    // ------------------------------------
+    function renderWeek() {
+      const container = document.getElementById('weekGrid');
+      const level = state.level;
+      container.innerHTML = '';
+
+      DAYS.forEach(day => {
+        const exercisesIds = ROUTINES[level][day.key] || [];
+        const dayCard = document.createElement('article');
+        dayCard.className =
+          'rounded-2xl bg-slate-900/70 border border-slate-800 flex flex-col overflow-hidden hover:border-brand-600/60 transition-colors';
+
+        const header = document.createElement('div');
+        header.className = 'px-4 pt-3 pb-2 border-b border-slate-800 flex items-center justify-between gap-2';
+        header.innerHTML = `
+          <div>
+            <h3 class="text-sm font-semibold">${day.label}</h3>
+            <p class="text-[11px] text-slate-400">${day.focus}</p>
+          </div>
+          <span class="text-[10px] px-2 py-0.5 rounded-full bg-slate-900 border border-slate-700 text-slate-300">
+            ${exercisesIds.length} ejercicios
+          </span>
+        `;
+        dayCard.appendChild(header);
+
+        const list = document.createElement('div');
+        list.className = 'divide-y divide-slate-800';
+
+        exercisesIds.forEach(exId => {
+          const ex = EXERCISES[exId];
+          if (!ex) return;
+
+          const recommended = isExerciseRecommended(ex, state.bmi);
+          const row = document.createElement('div');
+          row.className = 'p-3 space-y-2';
+
+          const tags = `
+            <span class="inline-flex items-center px-2 py-0.5 rounded-full bg-slate-900 text-[10px] text-slate-300 border border-slate-700 mr-1">
+              ${ex.type === 'cardio' ? 'Cardio' : ex.type === 'core' ? 'Core' : ex.type === 'movilidad' ? 'Movilidad' : 'Fuerza'}
+            </span>
+            <span class="inline-flex items-center px-2 py-0.5 rounded-full bg-slate-900 text-[10px] text-slate-400 border border-slate-700/80 mr-1">
+              Impacto: ${ex.impact}
+            </span>
+            ${recommended
+              ? '<span class="inline-flex items-center px-2 py-0.5 rounded-full bg-emerald-600/15 text-[10px] text-emerald-200 border border-emerald-500/40 mr-1">Recomendado para ti</span>'
+              : ''
+            }
+          `;
+
+          const rowIdPrefix = `${day.key}_${ex.id}`;
+
+          row.innerHTML = `
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <div class="flex items-center gap-2">
+                  <span class="text-lg">${ex.emoji}</span>
+                  <p class="text-sm font-medium">${ex.name}</p>
+                </div>
+                <div class="mt-1 flex flex-wrap gap-y-1">${tags}</div>
+              </div>
+              <button 
+                class="text-[11px] px-2 py-1 rounded-full bg-slate-900 border border-slate-700 text-slate-200 hover:border-brand-500 hover:text-brand-100"
+                data-action="show-technique" data-exercise-id="${ex.id}">
+                Ver técnica
+              </button>
+            </div>
+            <div class="mt-2 grid grid-cols-3 gap-2 text-[11px]">
+              <div>
+                <label class="block text-slate-400 mb-0.5" for="sets-${rowIdPrefix}">Series</label>
+                <input id="sets-${rowIdPrefix}" type="number" min="1"
+                  class="w-full rounded-lg bg-slate-950/70 border border-slate-800 px-2 py-1 focus:outline-none focus:ring-1 focus:ring-brand-500"
+                  placeholder="3" />
+              </div>
+              <div>
+                <label class="block text-slate-400 mb-0.5" for="reps-${rowIdPrefix}">Reps</label>
+                <input id="reps-${rowIdPrefix}" type="number" min="1"
+                  class="w-full rounded-lg bg-slate-950/70 border border-slate-800 px-2 py-1 focus:outline-none focus:ring-1 focus:ring-brand-500"
+                  placeholder="10" />
+              </div>
+              <div>
+                <label class="block text-slate-400 mb-0.5" for="weight-${rowIdPrefix}">Peso (kg)</label>
+                <input id="weight-${rowIdPrefix}" type="number" step="0.5" min="0"
+                  class="w-full rounded-lg bg-slate-950/70 border border-slate-800 px-2 py-1 focus:outline-none focus:ring-1 focus:ring-brand-500"
+                  placeholder="Opcional" />
+              </div>
+            </div>
+            <div class="mt-2 flex justify-end">
+              <button
+                class="inline-flex items-center gap-1 rounded-full bg-brand-600 hover:bg-brand-500 px-3 py-1.5 text-[11px] font-medium text-brand-50"
+                data-action="log-exercise" data-exercise-id="${ex.id}" data-day-key="${day.key}">
+                ✓ Marcar como hecho
+              </button>
+            </div>
+          `;
+
+          list.appendChild(row);
+        });
+
+        if (exercisesIds.length === 0) {
+          const empty = document.createElement('p');
+          empty.className = 'p-3 text-xs text-slate-500';
+          empty.textContent = 'No hay ejercicios asignados para este día en este nivel.';
+          list.appendChild(empty);
+        }
+
+        dayCard.appendChild(list);
+        container.appendChild(dayCard);
+      });
+
+      document.getElementById('currentLevelLabel').textContent = getLevelLabel(level);
+    }
+
+    // ------------------------------------
+    // Render del registro
+    // ------------------------------------
+    function renderLog() {
+      const logContainer = document.getElementById('logList');
+      const emptyMsg = document.getElementById('emptyLogMessage');
+      logContainer.innerHTML = '';
+
+      if (!state.log || state.log.length === 0) {
+        emptyMsg.classList.remove('hidden');
+        return;
+      }
+
+      emptyMsg.classList.add('hidden');
+
+      // Mostramos últimos 30 registros, más recientes primero
+      const logs = [...state.log].sort((a, b) => b.timestamp - a.timestamp).slice(0, 30);
+      logs.forEach(entry => {
+        const dayInfo = DAYS.find(d => d.key === entry.dayKey);
+        const dayLabel = dayInfo ? dayInfo.label : '';
+        const setsText = entry.sets ? `${entry.sets}x` : '';
+        const repsText = entry.reps ? `${entry.reps}` : '';
+        const weightText = entry.weight ? `${entry.weight} kg` : '';
+
+        const line = document.createElement('div');
+        line.className = 'rounded-xl bg-slate-950/70 border border-slate-800 px-3 py-2 flex flex-col gap-0.5';
+
+        line.innerHTML = `
+          <div class="flex items-center justify-between gap-2">
+            <p class="text-[11px] font-medium text-slate-100">${entry.exerciseName}</p>
+            <span class="text-[10px] text-slate-400">${formatTime(entry.timestamp)}</span>
+          </div>
+          <div class="flex items-center justify-between gap-2">
+            <p class="text-[10px] text-slate-400">${dayLabel}</p>
+            <p class="text-[10px] text-slate-300">
+              ${[setsText && `Series ${setsText}`, repsText && `Reps ${repsText}`, weightText].filter(Boolean).join(' · ') || 'Sin detalles'}
+            </p>
+          </div>
+        `;
+        logContainer.appendChild(line);
+      });
+    }
+
+    // ------------------------------------
+    // Modal de técnica
+    // ------------------------------------
+    let currentModalExerciseId = null;
+
+    function openExerciseModal(exerciseId) {
+      const ex = EXERCISES[exerciseId];
+      if (!ex) return;
+      currentModalExerciseId = exerciseId;
+
+      document.getElementById('modalExerciseName').textContent = ex.name;
+      document.getElementById('modalExerciseEmoji').textContent = ex.emoji || '🏋️‍♀️';
+      document.getElementById('modalExerciseDescription').textContent = ex.description || '';
+
+      const stepsEl = document.getElementById('modalExerciseSteps');
+      stepsEl.innerHTML = '';
+      (ex.steps || []).forEach(step => {
+        const li = document.createElement('li');
+        li.textContent = step;
+        stepsEl.appendChild(li);
+      });
+
+      document.getElementById('modalExercisePrimary').textContent = ex.musclesPrimary || '—';
+      document.getElementById('modalExerciseSecondary').textContent = ex.musclesSecondary || '—';
+
+      const tipsEl = document.getElementById('modalExerciseTips');
+      tipsEl.innerHTML = '';
+      (ex.tips || []).forEach(tip => {
+        const li = document.createElement('li');
+        li.textContent = tip;
+        tipsEl.appendChild(li);
+      });
+
+      document.getElementById('exerciseModal').classList.remove('hidden');
+    }
+
+    function closeExerciseModal() {
+      document.getElementById('exerciseModal').classList.add('hidden');
+      currentModalExerciseId = null;
+    }
+
+    // ------------------------------------
+    // Perfil físico (peso/altura)
+    // ------------------------------------
+    function updateBmiDisplay() {
+      const bmiValueEl = document.getElementById('bmiValue');
+      const bmiCategoryEl = document.getElementById('bmiCategory');
+      const bmiAdviceEl = document.getElementById('bmiAdvice');
+
+      if (!state.bmi || !isFinite(state.bmi)) {
+        bmiValueEl.textContent = '–';
+        bmiCategoryEl.textContent = '';
+        bmiAdviceEl.textContent = 'Introduce tus datos para obtener una recomendación.';
+        return;
+      }
+
+      bmiValueEl.textContent = state.bmi.toFixed(1);
+      const cat = getBmiCategory(state.bmi);
+      bmiCategoryEl.textContent = cat.label;
+      bmiAdviceEl.textContent = cat.advice;
+    }
+
+    function saveProfile() {
+      const wInput = document.getElementById('weightInput');
+      const hInput = document.getElementById('heightInput');
+      const w = parseFloat(wInput.value);
+      const h = parseFloat(hInput.value);
+
+      if (!w || !h || w <= 0 || h <= 0) {
+        alert('Introduce un peso y una altura válidos.');
+        return;
+      }
+
+      state.weight = w;
+      state.height = h;
+      const meters = h / 100;
+      state.bmi = w / (meters * meters);
+      state.bmiCategory = getBmiCategory(state.bmi).label;
+
+      updateBmiDisplay();
+      saveState();
+      renderWeek(); // se actualizan las etiquetas de recomendación
+    }
+
+    // ------------------------------------
+    // Registro de ejercicios
+    // ------------------------------------
+    function logExercise(exerciseId, dayKey, sourceButton) {
+      const ex = EXERCISES[exerciseId];
+      if (!ex) return;
+
+      const prefix = `${dayKey}_${exerciseId}`;
+      const setsInput = document.getElementById(`sets-${prefix}`);
+      const repsInput = document.getElementById(`reps-${prefix}`);
+      const weightInput = document.getElementById(`weight-${prefix}`);
+
+      const sets = setsInput && setsInput.value ? parseInt(setsInput.value, 10) : null;
+      const reps = repsInput && repsInput.value ? parseInt(repsInput.value, 10) : null;
+      const weight = weightInput && weightInput.value ? parseFloat(weightInput.value) : null;
+
+      const entry = {
+        id: Date.now() + '_' + Math.random().toString(16).slice(2),
+        exerciseId,
+        exerciseName: ex.name,
+        dayKey,
+        timestamp: Date.now(),
+        sets,
+        reps,
+        weight
+      };
+
+      state.log.push(entry);
+      saveState();
+      renderLog();
+
+      if (sourceButton) {
+        sourceButton.textContent = '✓ Registrado';
+        setTimeout(() => {
+          sourceButton.textContent = '✓ Marcar como hecho';
+        }, 1200);
+      }
+    }
+
+    function clearLog() {
+      if (!confirm('¿Seguro que quieres eliminar todo el historial de ejercicios?')) return;
+      state.log = [];
+      saveState();
+      renderLog();
+    }
+
+    // ------------------------------------
+    // Inicialización
+    // ------------------------------------
+    document.addEventListener('DOMContentLoaded', () => {
+      // Cargar estado
+      loadState();
+
+      // Rellenar inputs de perfil
+      if (state.weight) {
+        document.getElementById('weightInput').value = state.weight;
+      }
+      if (state.height) {
+        document.getElementById('heightInput').value = state.height;
+      }
+      if (state.level) {
+        document.getElementById('levelSelect').value = state.level;
+      }
+
+      updateBmiDisplay();
+      renderWeek();
+      renderLog();
+
+      // Eventos
+      document.getElementById('levelSelect').addEventListener('change', (e) => {
+        state.level = e.target.value;
+        saveState();
+        renderWeek();
+      });
+
+      document.getElementById('saveProfileBtn').addEventListener('click', saveProfile);
+
+      document.getElementById('weekGrid').addEventListener('click', (e) => {
+        const btn = e.target.closest('button[data-action]');
+        if (!btn) return;
+        const action = btn.getAttribute('data-action');
+        const exId = btn.getAttribute('data-exercise-id');
+
+        if (action === 'show-technique') {
+          openExerciseModal(exId);
+        } else if (action === 'log-exercise') {
+          const dayKey = btn.getAttribute('data-day-key');
+          logExercise(exId, dayKey, btn);
+        }
+      });
+
+      document.getElementById('closeModalBtn').addEventListener('click', closeExerciseModal);
+      document.getElementById('modalDoneBtn').addEventListener('click', closeExerciseModal);
+      document.getElementById('exerciseModal').addEventListener('click', (e) => {
+        if (e.target.id === 'exerciseModal') {
+          closeExerciseModal();
+        }
+      });
+
+      document.getElementById('clearLogBtn').addEventListener('click', clearLog);
+    });
+  </script>
+</body>
+</html>
